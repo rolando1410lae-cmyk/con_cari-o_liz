@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguien Especial ❤️</title>
+    <style>
+        /* Estilos generales */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            
+            /* MODIFICADO: Alinea el contenido al inicio (arriba) en lugar del centro */
+            align-items: flex-start; 
+            /* Agrega un espacio de separación con el borde superior de la pantalla */
+            padding-top: 40px; 
+            
+            min-height: 100vh;
+            box-sizing: border-box; /* Asegura que el padding no rompa la altura de la pantalla */
+            
+            /* Tu imagen de fondo de Hello Kitty */
+            background-image: url('hello-kity.jpg');
+            background-size: contain;       
+            background-position: center;   
+            background-repeat: no-repeat;  
+            background-attachment: fixed;  
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal (El sobre/tarjeta) */
+        .card-container {
+            perspective: 1000px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(228, 107, 153, 0.25);
+            padding: 40px 30px;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(255, 182, 193, 0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(228, 107, 153, 0.35);
+        }
+
+        /* Elementos visuales iniciales */
+        .heart-icon {
+            font-size: 70px;
+            color: #ff4b72;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.12); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.12); }
+            70% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #d6336c;
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            color: #868e96;
+            margin-top: 15px;
+        }
+
+        /* Contenido oculto de la carta */
+        .letter-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+            text-align: left;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: bold;
+            color: #ff4b72;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        /* Estado activo cuando se abre la carta */
+        .card.open .heart-icon {
+            animation: none;
+            transform: scale(0.8);
+            margin-bottom: 5px;
+            font-size: 40px;
+        }
+
+        .card.open .initial-text {
+            display: none;
+        }
+
+        .card.open .letter-content {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card" id="loveCard" onclick="openLetter()">
+            <div class="heart-icon">❤️</div>
+            
+            <!-- Vista inicial -->
+            <div class="initial-text">
+                <h1>Las mejores historias no siempre inician de la mejor manera...</h1>
+                <p>Solo te en cuenta que mi cariño es genuino.</p>
+                <p class="instruction">¡Haz clic en el corazón!</p>
+            </div>
+
+            <!-- Contenido de la carta de amor -->
+            <div class="letter-content">
+                <p>Hola,</p>
+                <p>Quería darte un pequeño detalle, asi que aproveché para escribirte unas cuantas palabras. A veces las pantallas nos distancian, pero mediante esta pantalla te recuerdo lo increíble que eres.</p>
+                <p>Gracias por la buena conversación y por alegrar mis días. Me encanta compartir momentos contigo y espero haberte sacado una pequeña sonrisa.</p>
+                <p>Te quiero y espero que siempre lo tengas en cuenta.</p>
+                <div class="signature">Con amor, <br> Mike.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const card = document.getElementById('loveCard');
+            card.classList.add('open');
+        }
+    </script>
+</body>
+</html>
